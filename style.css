@@ -1,0 +1,108 @@
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+* {
+  image-rendering: pixelated;
+}
+
+.flappy-aligner {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flappy-container {
+  width: 100%;
+  display: flex;
+  padding-left: 200px;
+  /*! This makes it 'floaty'    */
+  transition: transform 0.25s ease-out;
+}
+
+.flappy {
+  width: 100px;
+  /* animation: flappy-up 1s ease-in-out infinite; */
+}
+
+.pipes {
+  height: 100vh;
+  min-width: 100%;
+  display: flex;
+  gap: 600px;
+  padding-left: 50vw;
+  position: relative;
+  width: fit-content;
+  overflow-y: hidden;
+  overflow-x: auto;
+}
+
+.pipe {
+  /* position: flex;
+  flex-direction: column;
+  justify-content: space-between; */
+  position: absolute;
+  width: 244px;
+}
+
+.pipe.upper {
+  z-index: 10;
+  transform: rotate(180deg);
+  bottom: 80%;
+}
+
+.pipe.lower {
+  top: 50%;
+}
+
+.pipe-segment {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+@keyframes flappy-up {
+  0%, 100% {
+    rotate: 0deg;
+    translate: 0px 0px;
+  }
+  25% {
+    rotate: -15deg;
+    translate: 0px -10px;
+  }
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: url('/bg.jpg');
+  background-size: cover;
+  image-rendering: pixelated;
+  animation: scroll 10s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: calc(-850px) 0;
+  }
+}
+
+* {
+  outline: 1px solid red;
+}
